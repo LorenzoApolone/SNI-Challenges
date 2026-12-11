@@ -40,7 +40,7 @@ def find_tc_newton_raphson(q, C, t0=1.0, tol=1e-6, max_iter=1000):
     return t_c
 
 
-def che_approximation(N, C, alpha):
+def che_approximation(N, C, alpha, verbose=True):
     """
     Estimates per-item hit rates h(n) and the overall cache hit rate
     using the Che approximation for an LRU cache.
@@ -56,10 +56,11 @@ def che_approximation(N, C, alpha):
     hit_rates = 1.0 - np.exp(-q * t_c)
     overall_hit_rate = np.sum(q * hit_rates)
 
-    print("--- CHE APPROXIMATION (LRU) ---")
-    print(f"Characteristic time (t_C): {t_c:.4f}")
-    print(f"Estimated Cache Hit: {overall_hit_rate * 100:.2f}%")
-    print(f"Estimated Cache Miss: {(1.0 - overall_hit_rate) * 100:.2f}%")
+    if verbose:
+        print("--- CHE APPROXIMATION (LRU) ---")
+        print(f"Characteristic time (t_C): {t_c:.4f}")
+        print(f"Estimated Cache Hit: {overall_hit_rate * 100:.2f}%")
+        print(f"Estimated Cache Miss: {(1.0 - overall_hit_rate) * 100:.2f}%")
 
     return hit_rates, overall_hit_rate
 

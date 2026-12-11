@@ -1,12 +1,13 @@
 from collections import deque
 
-def min_policy(jobs_queue, size):
+def min_policy(jobs_queue, size, verbose=True):
     """
     Implements the Min (Belady) caching policy.
     - 'deque' is used to efficiently pop incoming requests from the front in O(1) time.
     - 'set' is used for the cache to guarantee unique items and fast O(1) lookups.
     - 'item_requests' and 'item_hits' are dicts (item -> counter) used to count
       the requests and the hits of every element.
+    - verbose=False disables the prints (used by the experiments).
     """
     jobs = deque(jobs_queue)
     cache = set()
@@ -50,15 +51,16 @@ def min_policy(jobs_queue, size):
     hit_percentage = (cache_hit / total_requests) * 100
     miss_percentage = (cache_miss / total_requests) * 100
 
-    print("--- MIN POLICY ---")
-    print(f"Cache Hit: {hit_percentage:.2f}%")
-    print(f"Cache Miss: {miss_percentage:.2f}%")
-    print_items(item_requests, item_hits)
+    if verbose:
+        print("--- MIN POLICY ---")
+        print(f"Cache Hit: {hit_percentage:.2f}%")
+        print(f"Cache Miss: {miss_percentage:.2f}%")
+        print_items(item_requests, item_hits)
 
     return item_requests, item_hits
 
 
-def lru_policy(jobs_queue, size):
+def lru_policy(jobs_queue, size, verbose=True):
     """
     Implements the Least Recently Used (LRU) caching policy.
     - 'deque' is used to pop incoming requests from the front in O(1) time.
@@ -66,6 +68,7 @@ def lru_policy(jobs_queue, size):
       the oldest (least recently used) item stays at index 0, while the most
       recently used item is always moved to the end of the list via append().
     - 'item_requests' and 'item_hits' count the requests and hits of every element.
+    - verbose=False disables the prints (used by the experiments).
     """
     jobs = deque(jobs_queue)
     cache = []
@@ -98,10 +101,11 @@ def lru_policy(jobs_queue, size):
     hit_percentage = (cache_hit / total_requests) * 100
     miss_percentage = (cache_miss / total_requests) * 100
 
-    print("--- LRU POLICY ---")
-    print(f"Cache Hit: {hit_percentage:.2f}%")
-    print(f"Cache Miss: {miss_percentage:.2f}%")
-    print_items(item_requests, item_hits)
+    if verbose:
+        print("--- LRU POLICY ---")
+        print(f"Cache Hit: {hit_percentage:.2f}%")
+        print(f"Cache Miss: {miss_percentage:.2f}%")
+        print_items(item_requests, item_hits)
 
     return item_requests, item_hits
 
@@ -119,8 +123,9 @@ def print_items(item_requests, item_hits):
 
 
 # Example usage
-jobs_queue = [1, 5, 1, 7, 9, 0, 10]
-size = 3
+if __name__ == "__main__":
+    jobs_queue = [1, 5, 1, 7, 9, 0, 10]
+    size = 3
 
-min_policy(jobs_queue, size)
-lru_policy(jobs_queue, size)
+    min_policy(jobs_queue, size)
+    lru_policy(jobs_queue, size)
